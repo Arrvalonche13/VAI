@@ -1,0 +1,624 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ระบบบริการและสารสนเทศงานวิชาการ - คณะสัตวแพทยศาสตร์ ม.อ.</title>
+    <link href="https://fonts.googleapis.com/css2?family=Sarabun:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- BRAND IDENTITY COLOR PALETTE (PSU Ocean Blue) ---
+           - Primary Blue: #315DAE (สีน้ำเงินหลักของแบรนด์)
+           - Dark Slate: #1E293B (สีพื้นหลังสไตล์เคร่งขรึม สะอาดตา)
+           - Light Ice Blue: #E6EEF7 (สีฟ้าสว่างสำหรับตกแต่งและเน้นจุดสนใจ)
+        ------------------------------------------------------ */
+        :root {
+            --primary-color: #315DAE;
+            --primary-dark: #1E3F7A;
+            --primary-light: #E6EEF7;
+            --dark-color: #1e293b;
+            --text-muted: #64748b;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --border-color: #e2e8f0;
+            --transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Sarabun', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--dark-color);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Header / Banner */
+        header {
+            background: linear-gradient(135deg, #1e293b 0%, #315DAE 100%);
+            color: white;
+            padding: 3.5rem 1.5rem;
+            text-align: center;
+            border-bottom: 5px solid var(--primary-color);
+            box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+            position: relative;
+        }
+
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .logo-main {
+            font-size: 3.20rem;
+            color: var(--primary-light);
+            margin-bottom: 1rem;
+        }
+
+        header h1 {
+            font-size: 1.85rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+            letter-spacing: 0.5px;
+        }
+
+        header p {
+            font-size: 1.05rem;
+            color: #cbd5e1;
+            font-weight: 300;
+        }
+
+        /* Container Main */
+        main {
+            max-width: 1300px;
+            margin: 3rem auto;
+            padding: 0 1.5rem;
+            flex: 1;
+            width: 100%;
+        }
+
+        /* Section Categorization */
+        .category-section {
+            margin-bottom: 4rem;
+        }
+
+        .section-title {
+            font-size: 1.45rem;
+            font-weight: 600;
+            margin-bottom: 1.75rem;
+            padding-left: 0.85rem;
+            border-left: 6px solid var(--primary-color);
+            color: var(--dark-color);
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+        }
+
+        .section-badge {
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            font-size: 0.85rem;
+            padding: 0.25rem 0.75rem;
+            border-radius: 20px;
+            font-weight: 600;
+        }
+
+        /* Grid Layout */
+        .portal-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+        }
+
+        /* Card Link Styling */
+        .card-link {
+            text-decoration: none;
+            color: inherit;
+            display: block;
+        }
+
+        .card {
+            background-color: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-radius: 12px;
+            padding: 1.75rem;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            transition: var(--transition);
+            box-shadow: 0 4px 6px rgba(0,0,0,0.01);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Card Hover Effects */
+        .card::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background-color: var(--primary-color);
+            transform: scaleX(0);
+            transition: var(--transition);
+            transform-origin: left;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 12px 25px rgba(49, 93, 174, 0.15);
+            border-color: var(--primary-color);
+        }
+
+        .card:hover::after {
+            transform: scaleX(1);
+        }
+
+        /* Card Icon */
+        .card-icon {
+            width: 65px;
+            height: 65px;
+            border-radius: 50%;
+            background-color: var(--primary-light);
+            color: var(--primary-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            margin-bottom: 1.25rem;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-icon {
+            background-color: var(--primary-color);
+            color: white;
+            transform: scale(1.05);
+        }
+
+        /* Card Title */
+        .card-title {
+            font-size: 0.98rem;
+            font-weight: 500;
+            color: var(--dark-color);
+            margin-bottom: 0.75rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 2;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+            height: 3rem; /* ตรึงความสูงมาตรฐานให้ปุ่มเท่ากันดูเป็นระเบียบ */
+            line-height: 1.5;
+        }
+
+        /* Link Indicator */
+        .card-arrow {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-top: auto;
+            transition: var(--transition);
+        }
+
+        .card:hover .card-arrow {
+            color: var(--primary-color);
+            transform: translateX(3px);
+        }
+
+        /* Footer */
+        footer {
+            background-color: #0f172a;
+            color: #94a3b8;
+            text-align: center;
+            padding: 2.5rem 1.5rem;
+            font-size: 0.85rem;
+            border-top: 1px solid #1e293b;
+        }
+
+        /* Responsive Breakpoints */
+        @media (max-width: 768px) {
+            header {
+                padding: 3rem 1rem;
+            }
+            header h1 {
+                font-size: 1.45rem;
+            }
+            .portal-grid {
+                grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+                gap: 1.25rem;
+            }
+            .card {
+                padding: 1.5rem;
+            }
+            .card-icon {
+                width: 55px;
+                height: 55px;
+                font-size: 1.4rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-content">
+            <div class="logo-main"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h1>ระบบบริการข้อมูลและสารสนเทศทางวิชาการ</h1>
+            <p>Veterinary Academic Information (VAI)</p>
+            <p>กลุ่มงานบริการการศึกษา คณะสัตวแพทยศาสตร์ มหาวิทยาลัยสงขลานครินทร์ (Academic Vet PSU)</p>
+        </div>
+    </header>
+
+    <main>
+        
+        <section class="category-section">
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-tie"></i> 1. อาจารย์และนักวิทยาศาสตร์
+                <span class="section-badge">11 ระบบ</span>
+            </h2>
+            <div class="portal-grid">
+                
+                <a href="https://course.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-file-invoice"></i></div>
+                        <div class="card-title">ระบบ Course Spec</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://sites.google.com/view/psu-vetcur/lecturer" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-book-open"></i></div>
+                        <div class="card-title">คู่มือหลักสูตรที่เกี่ยวข้องกับอาจารย์</div>
+                        <div class="card-arrow">เปิดลิงก์ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://sis.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-id-card-clip"></i></div>
+                        <div class="card-title">ระบบ sis</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://grade.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-file-signature"></i></div>
+                        <div class="card-title">ระบบส่งเกรด</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://les.psu.ac.th" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-user-check"></i></div>
+                        <div class="card-title">ระบบประเมินการสอนอาจารย์</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/3P54fNe" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-square-poll-vertical"></i></div>
+                        <div class="card-title">ระบบประเมินรายวิชา(อาจารย์)</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://lms.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="card-title">ระบบ LMS PSU</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/4uvxtDZ" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-calendar-week"></i></div>
+                        <div class="card-title">ตารางเรียน-อาจารย์</div>
+                        <div class="card-arrow">ดูตารางเรียน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/4ncGL5p" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-calendar-check"></i></div>
+                        <div class="card-title">ตารางสอบ-อาจารย์</div>
+                        <div class="card-arrow">ดูตารางสอบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://shorturl.asia/WIQkG" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-truck-medical"></i></div>
+                        <div class="card-title">ระบบยื่นแบบฟอร์มสำรวจการใช้รถรับ-ส่งไปโรงพยาบาลปศุสัตว์ (ทุ่งใหญ่)</div>
+                        <div class="card-arrow">กรอกแบบฟอร์ม <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://reg.psu.ac.th/calendar_education/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="card-title">ปฏิทินการศึกษา</div>
+                        <div class="card-arrow">เปิดปฏิทิน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-gear"></i> 2. บุคลากรฝ่ายการศึกษา
+                <span class="section-badge">5 ระบบ</span>
+            </h2>
+            <div class="portal-grid">
+                
+                <a href="https://cisa.mhesi.go.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-building-columns"></i></div>
+                        <div class="card-title">ระบบรับรองมาตรฐานหลักสูตรอุดมศึกษา (CISA)</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://ac.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-spell-check"></i></div>
+                        <div class="card-title">ระบบจัดสอบภาษาอังกฤษ</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://admission.psu.ac.th/linkother/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-user-plus"></i></div>
+                        <div class="card-title">ระบบงานรับนักศึกษา</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://shorturl.asia/Nd4Wj" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-user-pen"></i></div>
+                        <div class="card-title">ระบบแจ้งเปลี่ยนแปลงชื่ออาจารย์ผู้สอน</div>
+                        <div class="card-arrow">แจ้งเปลี่ยนแปลง <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://reg.psu.ac.th/calendar_education/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="card-title">ปฏิทินการศึกษา-บุคลากร</div>
+                        <div class="card-arrow">เปิดปฏิทิน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+        <section class="category-section">
+            <h2 class="section-title">
+                <i class="fa-solid fa-user-graduate"></i> 3. นักศึกษา
+                <span class="section-badge">23 ระบบ</span>
+            </h2>
+            <div class="portal-grid">
+                
+                <a href="https://sis.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-user-astronaut"></i></div>
+                        <div class="card-title">ระบบสารสนเทศนักศึกษา (SIS)</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://sites.google.com/psu.ac.th/studentaffair/service-and-welfare/study-leave" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-envelope-open-text"></i></div>
+                        <div class="card-title">ระบบลาเรียน</div>
+                        <div class="card-arrow">ยื่นใบลาเรียน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://transcript.psu.ac.th/main" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-star"></i></div>
+                        <div class="card-title">ระบบกิจกรรมนักศึกษา</div>
+                        <div class="card-arrow">ตรวจสอบกิจกรรม <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://arrvalonche13.github.io/laptop-borrowing-system/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-laptop"></i></div>
+                        <div class="card-title">ระบบยืมคอมพิวเตอร์โน๊ตบุ๊ค</div>
+                        <div class="card-arrow">ทำรายการยืม <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://eila.psu.ac.th/english-skill/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-language"></i></div>
+                        <div class="card-title">การเรียนรู้และทดสอบภาษาอังกฤษ</div>
+                        <div class="card-arrow">เข้าเรียนรู้ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://les.psu.ac.th" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-comment-medical"></i></div>
+                        <div class="card-title">ระบบประเมินการสอนอาจารย์</div>
+                        <div class="card-arrow">เข้าประเมิน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/3P54fNe" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-square-poll-horizontal"></i></div>
+                        <div class="card-title">ระบบประเมินรายวิชา</div>
+                        <div class="card-arrow">เข้าประเมิน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://reg.psu.ac.th/regcertificate_digital/login.aspx" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-file-contract"></i></div>
+                        <div class="card-title">ระบบขอเอกสารทางการศึกษา</div>
+                        <div class="card-arrow">ยื่นคำขอ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/4nbijkZ" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-book-bookmark"></i></div>
+                        <div class="card-title">คู่มือการศึกษา</div>
+                        <div class="card-arrow">เปิดอ่านคู่มือ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://gened.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-layer-group"></i></div>
+                        <div class="card-title">รายวิชาศึกษาทั่วไป</div>
+                        <div class="card-arrow">ดูรายวิชา <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://dorm.psu.ac.th/system/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-hotel"></i></div>
+                        <div class="card-title">หอพักนักศึกษา</div>
+                        <div class="card-arrow">ระบบหอพัก <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://studentloan.psu.ac.th/login" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+                        <div class="card-title">กองทุนให้กู้ยืมเพื่อการศึกษา ม.อ.</div>
+                        <div class="card-arrow">กู้ยืมเรียน (กยศ) <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://scholarship.student.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-award"></i></div>
+                        <div class="card-title">ระบบทุนการศึกษา</div>
+                        <div class="card-arrow">ดูทุนการศึกษา <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://lms.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-chalkboard-user"></i></div>
+                        <div class="card-title">ระบบ LMS PSU</div>
+                        <div class="card-arrow">เข้าห้องเรียน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://ai.psu.blue/login" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-pen-nib"></i></div>
+                        <div class="card-title">ระบบ dotBlue AI</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://toeic.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-address-card"></i></div>
+                        <div class="card-title">ระบบสอบ Toeic</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://lifelong.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-shield-halved"></i></div>
+                        <div class="card-title">ระบบ PSU NEXT-U</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://mooc.psu.ac.th/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-house-medical-circle-check"></i></div>
+                        <div class="card-title">ระบบ PSU MOOC</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/4uvxtDZ" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-clock"></i></div>
+                        <div class="card-title">ตารางเรียน-นักศึกษา</div>
+                        <div class="card-arrow">ดูตารางเรียน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/4ncGL5p" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-hourglass-half"></i></div>
+                        <div class="card-title">ตารางสอบ-นักศึกษา</div>
+                        <div class="card-arrow">ดูตารางสอบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://regist.psu.ac.th/calendar_education/" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-calendar-days"></i></div>
+                        <div class="card-title">ปฏิทินการศึกษา</div>
+                        <div class="card-arrow">ดูปฏิทิน <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://sites.google.com/view/145-417/home" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-building"></i></div>
+                        <div class="card-title">รายวิชาสัมมนาและวิจัยวิทยาศาสตร์สัตวแพทย์</div>
+                        <div class="card-arrow">ไปที่เว็บไซต์ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+                <a href="https://bit.ly/4n9wuae" target="_blank" class="card-link">
+                    <div class="card">
+                        <div class="card-icon"><i class="fa-solid fa-laptop-code"></i></div>
+                        <div class="card-title">ระบบยื่นคำร้องเกี่ยวกับ
+ การลงทะเบียนเรียนและการสอบคณะสัตวแพทยศาสตร์</div>
+                        <div class="card-arrow">เข้าสู่ระบบ <i class="fa-solid fa-arrow-right"></i></div>
+                    </div>
+                </a>
+
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2026 คณะสัตวแพทยศาสตร์ มหาวิทยาลัยสงขลานครินทร์ (PSU Vet)</p>
+            <p style="margin-top: 0.5rem; font-size: 0.75rem; color: #94a3b8;">
+                ระบบบริการการศึกษาดิจิทัล อัตลักษณ์แบรนด์ PSU Ocean Blue (#315DAE)
+            </p>
+        </div>
+    </footer>
+
+</body>
+</html>
